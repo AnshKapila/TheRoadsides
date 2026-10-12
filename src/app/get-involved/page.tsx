@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Wallet, Users, Handshake } from "lucide-react";
+import SubscribeForm from "@/components/SubscribeForm";
 
 export default function GetInvolvedPage() {
   return (
@@ -51,12 +52,12 @@ export default function GetInvolvedPage() {
               <p className="text-[16px] leading-[1.65] text-[var(--charcoal)]">
                 Join our community drives and help us execute sustainable practices at the hyperlocal level. Whether it&apos;s a weekend planting drive, a textile waste collection run, or helping to maintain our existing sites, your time makes a visible difference in your city.
               </p>
-              <Link href="/contact" className="group inline-flex items-center gap-[8px] justify-center bg-[var(--primary-green)] text-[var(--charcoal)] font-semibold px-[32px] py-[13px] rounded-[3px] hover:bg-[var(--charcoal)] hover:text-[var(--primary-green)] transition-all duration-300 text-[16px] min-h-[44px]">
+              <a href="#volunteer-signup" className="group inline-flex items-center gap-[8px] justify-center bg-[var(--primary-green)] text-[var(--charcoal)] font-semibold px-[32px] py-[13px] rounded-[3px] hover:bg-[var(--charcoal)] hover:text-[var(--primary-green)] transition-all duration-300 text-[16px] min-h-[44px]">
                 Sign Up to Volunteer <span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center shrink-0">
     <Users className="absolute w-[18px] h-[18px] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-[150%]" strokeWidth={2.5} />
     <Users className="absolute w-[18px] h-[18px] -translate-x-[150%] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-0" strokeWidth={2.5} />
   </span>
-              </Link>
+              </a>
             </div>
             <div className="aspect-[4/3] bg-[var(--paper)] rounded-[3px] flex items-center justify-center overflow-hidden relative border border-[var(--line)] order-1 lg:order-2">
               <Image src="/gallery/gallery_126.jpg" alt="Volunteers in action" fill className="object-cover" unoptimized />
@@ -79,6 +80,17 @@ export default function GetInvolvedPage() {
     <Handshake className="absolute w-[18px] h-[18px] -translate-x-[150%] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-0" strokeWidth={2.5} />
   </span>
               </Link>
+            </div>
+          </div>
+
+          {/* Volunteer / Newsletter Signup Form Section */}
+          <div id="volunteer-signup" className="pt-[32px] border-t border-[var(--line)]">
+            <div className="max-w-2xl mx-auto">
+              <SubscribeForm
+                title="Volunteer & Community Updates"
+                subtitle="Join our on-ground volunteer network. Receive direct updates when new plantation drives, textile collections, or civic awareness events are scheduled."
+                buttonLabel="Sign Up to Volunteer"
+              />
             </div>
           </div>
 
