@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 
     const apiKey = process.env.BREVO_API_KEY;
     if (!apiKey) {
-      console.error('BREVO_API_KEY environment variable is missing.');
+      console.error("BREVO_API_KEY is undefined at runtime");
       return NextResponse.json(
         { error: 'Server configuration error.' },
         { status: 500 }
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('Brevo SMTP API Error:', errorData);
+      console.error('Brevo API Failed. Response Status:', response.status, 'Response Body:', errorData);
       return NextResponse.json(
         { error: 'Failed to send message.' },
         { status: response.status }
