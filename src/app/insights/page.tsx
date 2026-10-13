@@ -26,6 +26,13 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function InsightsPage() {
   const posts: {tag: string, title: string, desc: string, img: string, link: string}[] = [
     {
+      tag: "Climate & Urban Canopy",
+      title: "Today's Choices Shape Tomorrow's Climate",
+      desc: "How protecting roadside trees, green verges, and permeable soil protects our cities from blistering heatwaves and extreme weather.",
+      img: "/blog/todays-choices-climate-banner.jpg",
+      link: "/insights/todays-choices-shape-tomorrows-climate"
+    },
+    {
       tag: "Gandhi Jayanti & Community",
       title: "Ekla Chalo Re: The Roadside Journey",
       desc: "Why real change never waits for a crowd, and how one person's decision to clean a stretch becomes a collective movement.",
