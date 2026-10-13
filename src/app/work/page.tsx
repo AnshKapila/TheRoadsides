@@ -2,11 +2,17 @@ import WorkClient from "./WorkClient";
 
 export const metadata = {
   title: "Collaborations and Endeavours | The Roadsides",
-  description: "Explore our on-ground impact: from waste segregation in Gurugram to UN Environment Programme recognitions and educational drives at Mount Carmel School.",
+  description: "Explore our on-ground impact: from industry recognitions like IamSMEofIndia's The Rise 2026 to grassroots waste segregation in Gurugram and educational drives at Mount Carmel School.",
 };
 
 export default function WorkPage() {
   const initiatives = [
+    {
+      title: "The Rise 2026 by IamSMEofIndia",
+      tag: "Recognition & Awards",
+      desc: "Our Founder, Seema Dhawan, was honored with the Women Entrepreneur Sustainability Leadership Award at The Rise 2026, the 17th Annual Meet and Awards hosted by IamSMEofIndia. As an active voice in the Faridabad chapter, she works closely with MSME and SME enterprises to connect soil, water, and air quality directly to daily business operations, advocating for actionable steps toward Net Zero goals rather than mere compliance checklists. A proud milestone highlighting our growing voice across industry, academia, and local communities.",
+      img: "the_rise_2026.jpg"
+    },
     {
       title: "Venture Day Gurgaon by Cohrrt",
       tag: "Ecosystem & Networking",

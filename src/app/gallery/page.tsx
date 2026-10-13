@@ -7,10 +7,17 @@ function getGalleryImages() {
   const galleryDir = path.join(process.cwd(), "public/gallery");
   try {
     const files = fs.readdirSync(galleryDir);
-    // Filter out transparent placeholders or files under 10kb (which are likely transparent pixels, but we'll just check names for now)
-    return files
-      .filter((file) => file.endsWith(".jpg") && !file.includes("transparent"))
-      .slice(0, 50); // Show up to 50 images in the gallery
+    // Filter out transparent placeholders
+    const valid = files.filter(
+      (file) =>
+        (file.endsWith(".jpg") || file.endsWith(".png")) &&
+        !file.includes("transparent")
+    );
+    const featured = "the_rise_2026.jpg";
+    const ordered = valid.includes(featured)
+      ? [featured, ...valid.filter((f) => f !== featured)]
+      : valid;
+    return ordered.slice(0, 50); // Show up to 50 images in the gallery
   } catch (error) {
     console.error("Error reading gallery directory:", error);
     return [];
