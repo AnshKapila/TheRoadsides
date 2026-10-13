@@ -26,6 +26,13 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function InsightsPage() {
   const posts: {tag: string, title: string, desc: string, img: string, link: string}[] = [
     {
+      tag: "Gandhi Jayanti & Community",
+      title: "Ekla Chalo Re: The Roadside Journey",
+      desc: "Why real change never waits for a crowd, and how one person's decision to clean a stretch becomes a collective movement.",
+      img: "/blog/ekla-chalo-re-banner.jpg",
+      link: "/insights/ekla-chalo-re"
+    },
+    {
       tag: "Road Safety",
       title: "Stray Cattle on Highways",
       desc: "The Road Safety Gap Nobody Can Report.",
