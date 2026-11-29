@@ -84,6 +84,7 @@ export default function RootLayout({
                 <ul className="flex flex-col gap-[16px]">
                   <li><Link href="/about" className="text-[var(--paper)]/70 hover:text-[var(--primary-green)] transition-colors font-medium text-[16px]">About</Link></li>
                   <li><Link href="/founder" className="text-[var(--paper)]/70 hover:text-[var(--primary-green)] transition-colors font-medium text-[16px]">Founder</Link></li>
+                  <li><Link href="/book" className="text-[var(--paper)]/70 hover:text-[var(--primary-green)] transition-colors font-medium text-[16px]">The Book</Link></li>
                   <li><Link href="/gallery" className="text-[var(--paper)]/70 hover:text-[var(--primary-green)] transition-colors font-medium text-[16px]">Gallery</Link></li>
                   <li><Link href="/insights" className="text-[var(--paper)]/70 hover:text-[var(--primary-green)] transition-colors font-medium text-[16px]">Insights</Link></li>
                 </ul>

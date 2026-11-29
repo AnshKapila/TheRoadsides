@@ -86,8 +86,12 @@ export default function FounderPage() {
                 <p className="mb-[24px] text-[var(--line)]">
                   Seema is also the author of <span className="italic font-medium text-[var(--paper)]">Baby Steps to Green Revolution</span>, a foundational text that outlines her philosophy of environmental stewardship. The book argues that small, correct daily actionsdone consistently and multiplied across a populationcreate real, systemic change.
                 </p>
-                <Link href="/insights" className="inline-flex items-center gap-[8px] text-[var(--brick-dark)] font-semibold hover:text-[var(--primary-green)] transition-colors">
-                  Read excerpts from the book <ArrowRight className="ml-2 w-4 h-4" />
+                <Link href="/book" className="group inline-flex items-center gap-[8px] justify-center bg-[var(--primary-green)] text-[var(--charcoal)] font-semibold px-[28px] py-[13px] rounded-[3px] hover:bg-[var(--paper)] hover:text-[var(--charcoal)] transition-all duration-300 text-[15px] min-h-[44px]">
+                  Explore the Book
+                  <span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center shrink-0">
+                    <ArrowRight className="absolute w-[18px] h-[18px] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-[150%]" strokeWidth={2.5} />
+                    <ArrowRight className="absolute w-[18px] h-[18px] -translate-x-[150%] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-0" strokeWidth={2.5} />
+                  </span>
                 </Link>
               </div>
 

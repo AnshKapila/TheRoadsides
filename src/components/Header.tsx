@@ -40,6 +40,7 @@ export default function Header() {
         <nav className="hidden md:flex gap-8 items-center text-[16px] leading-[1.65] font-normal text-[var(--paper)]/90 tracking-wide">
           <Link href="/about" className="hover:text-[var(--primary-green)] transition-colors">About</Link>
           <Link href="/founder" className="hover:text-[var(--primary-green)] transition-colors">Founder</Link>
+          <Link href="/book" className="hover:text-[var(--primary-green)] transition-colors">The Book</Link>
           <Link href="/work" className="hover:text-[var(--primary-green)] transition-colors">The Journey</Link>
           <Link href="/gallery" className="hover:text-[var(--primary-green)] transition-colors">Gallery</Link>
           <Link href="/insights" className="hover:text-[var(--primary-green)] transition-colors">Insights</Link>
@@ -70,6 +71,7 @@ export default function Header() {
         <div className="px-6 py-6 flex flex-col gap-6">
           <Link href="/about" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">About</Link>
           <Link href="/founder" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Founder</Link>
+          <Link href="/book" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">The Book</Link>
           <Link href="/work" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">The Journey</Link>
           <Link href="/gallery" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Gallery</Link>
           <Link href="/insights" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Insights</Link>
