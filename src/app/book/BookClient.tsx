@@ -42,6 +42,9 @@ export default function BookClient() {
   // Selected Chapter Modal
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
 
+  // Educational Value 3 Pointers Active State
+  const [activeOutcomeIndex, setActiveOutcomeIndex] = useState(0);
+
   const chapters = [
     {
       number: "Chapter 4",
@@ -90,6 +93,48 @@ export default function BookClient() {
       icon: Sparkles,
       excerpt: "Appliances left on standby continue to sip phantom power silently all night. By building a bedtime ritual of unplugging chargers and opening curtains during daytime hours, families reconnect with the natural cycles of light and energy conservation.",
       takeaway: "Energy efficiency is not about deprivation; it is about mindfulness and eliminating unthinking waste before it accumulates."
+    }
+  ];
+
+  const educationalOutcomes = [
+    {
+      id: "01",
+      number: "Pillar 01",
+      title: "Practical Ecological Literacy",
+      subtitle: "Living biological discovery over dry textbook memorization",
+      desc: "Children learn the real life-cycle of organic waste, groundwater replenishment, and soil vitality through tangible experiments they can touch in their own kitchens, balconies, and school grounds. By planting seeds, tracking compost, and observing water cycles firsthand, ecological science becomes intuitive and exciting.",
+      takeaway: "Hands-on discovery turns abstract climate science into lifelong, instinctive daily habits.",
+      img: "/gallery/gallery_144.jpg",
+      imgAlt: "Children actively engaging with soil and planting saplings",
+      badge: "Hands-on Science",
+      caption: "Balcony & School Soil Exploration",
+      icon: GraduationCap
+    },
+    {
+      id: "02",
+      number: "Pillar 02",
+      title: "Agency Over Eco-Anxiety",
+      subtitle: "Replacing distant climate helplessness with concrete daily habits",
+      desc: "Instead of feeling overwhelmed by alarming news of heatwaves and melting glaciers, children discover that saving water, segregating kitchen waste, or protecting a roadside tree gives them direct, positive control over their immediate environment. Each daily choice builds personal confidence and civic responsibility.",
+      takeaway: "Action is the best antidote to anxiety: every child realizes their daily choices create visible, local impact.",
+      img: "/gallery/mount_carmel.png",
+      imgAlt: "Students presenting real environmental ideas at Mount Carmel School",
+      badge: "Empowered Action",
+      caption: "Classroom Innovation & Ideation",
+      icon: Sparkles
+    },
+    {
+      id: "03",
+      number: "Pillar 03",
+      title: "Civic Dignity & Collaborative Empathy",
+      subtitle: "Respecting sanitation workers and inspiring whole families",
+      desc: "The book teaches deep empathy and dignity of labor for municipal sanitation workers by showing how unsegregated garbage creates hazardous conditions. Each chapter acts as a collaborative mission where young readers guide parents, grandparents, and classmates in building cleaner, more compassionate neighborhoods.",
+      takeaway: "Active citizenship begins on foot. The curb outside your doorstep is an extension of your own living room.",
+      img: "/gallery/dav_institute_nss.jpg",
+      imgAlt: "Youth awareness and civic training with the NSS team",
+      badge: "Civic Leadership",
+      caption: "Youth Leadership & NSS Drive",
+      icon: Heart
     }
   ];
 
@@ -357,70 +402,161 @@ export default function BookClient() {
         </div>
       </section>
 
-      {/* 4. LEARNING OUTCOMES */}
-      <section className="py-[72px] px-[32px] border-b border-[var(--line)]">
+      {/* 4. LEARNING OUTCOMES - 3 POINTERS & IMAGE STRUCTURE */}
+      <section className="py-[72px] lg:py-[88px] px-[32px] border-b border-[var(--line)] bg-[var(--paper)]">
         <div className="container mx-auto max-w-7xl">
-          <div className="max-w-3xl mb-[56px]">
-            <div className="flex items-center gap-[8px] mb-[12px]">
-              <span className="w-3 h-3 rounded-[3px] bg-[var(--primary-green)]" />
-              <span className="text-[var(--charcoal)] font-semibold text-[14px]">Educational Value</span>
+          {/* Section Header */}
+          <div className="max-w-3xl mb-[48px] lg:mb-[64px]">
+            <div className="inline-flex items-center gap-[8px] px-[12px] py-[6px] rounded-[3px] bg-[var(--primary-green)]/15 border border-[var(--primary-green)]/30 text-[var(--charcoal)] font-semibold text-[13px] mb-[16px]">
+              <span className="w-2 h-2 rounded-full bg-[var(--primary-green)]" />
+              <span>Educational Value</span>
             </div>
-            <h2 className="text-[34px] md:text-[44px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.2]">
+            <h2 className="text-[34px] md:text-[48px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.15]">
               What Children and Young Readers Take Away
             </h2>
-            <p className="text-[16px] text-[var(--muted)] leading-[1.65]">
-              Moving beyond passive memorization to build true scientific literacy, civic accountability, and personal pride.
+            <p className="text-[17px] md:text-[19px] text-[var(--muted)] leading-[1.65]">
+              Moving beyond passive memorization to build true scientific literacy, civic accountability, and personal pride through 3 foundational pillars.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px]">
-              <div className="w-12 h-12 rounded-[3px] bg-[var(--primary-green)] text-[var(--charcoal)] flex items-center justify-center font-bold text-[20px] mb-[20px]">
-                01
-              </div>
-              <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[10px] leading-[1.3]">
-                Practical Ecological Literacy
-              </h3>
-              <p className="text-[15px] text-[var(--muted)] leading-[1.6]">
-                Kids learn the real life-cycle of organic waste, groundwater depletion, and plastic degradation through tangible experiments they can touch in their own kitchens and gardens.
-              </p>
+          {/* 2-Column Layout: Left (3 Pointers) + Right (Paired Visual) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[32px] lg:gap-[48px] items-stretch">
+            
+            {/* Left: 3 Pointers Accordion */}
+            <div className="lg:col-span-7 flex flex-col gap-[16px]">
+              {educationalOutcomes.map((item, idx) => {
+                const isActive = activeOutcomeIndex === idx;
+                const IconComponent = item.icon;
+
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => setActiveOutcomeIndex(idx)}
+                    className={`rounded-[3px] transition-all duration-300 cursor-pointer overflow-hidden ${
+                      isActive
+                        ? "bg-white border-2 border-[var(--primary-green)] shadow-md p-[24px] md:p-[28px]"
+                        : "bg-[var(--paper)] border border-[var(--line)] hover:border-[var(--charcoal)]/30 hover:bg-white/60 p-[20px] md:p-[24px]"
+                    }`}
+                  >
+                    {/* Header Row */}
+                    <div className="flex items-center justify-between gap-[16px]">
+                      <div className="flex items-center gap-[16px]">
+                        <div
+                          className={`w-12 h-12 md:w-14 md:h-14 rounded-[3px] flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                            isActive
+                              ? "bg-[var(--primary-green)] text-[var(--charcoal)] shadow-sm"
+                              : "bg-[var(--charcoal)]/5 text-[var(--charcoal)]"
+                          }`}
+                        >
+                          <IconComponent size={24} strokeWidth={isActive ? 2.5 : 2} />
+                        </div>
+                        <div>
+                          <span className={`text-[12px] font-bold uppercase tracking-wider block mb-[2px] ${
+                            isActive ? "text-[var(--brick)]" : "text-[var(--muted)]"
+                          }`}>
+                            {item.number}
+                          </span>
+                          <h3 className={`text-[20px] md:text-[23px] font-bold leading-[1.25] transition-colors ${
+                            isActive ? "text-[var(--charcoal)]" : "text-[var(--charcoal)]/85"
+                          }`}>
+                            {item.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isActive
+                            ? "rotate-180 bg-[var(--charcoal)] text-white"
+                            : "bg-[var(--charcoal)]/5 text-[var(--charcoal)]"
+                        }`}
+                      >
+                        <ChevronDown size={18} />
+                      </div>
+                    </div>
+
+                    {/* Expandable Content for Active Pointer */}
+                    {isActive && (
+                      <div className="mt-[20px] pt-[20px] border-t border-[var(--line)]">
+                        <p className="text-[14px] font-semibold text-[var(--primary-green)] italic mb-[10px]">
+                          {item.subtitle}
+                        </p>
+                        <p className="text-[15px] md:text-[16px] text-[var(--charcoal)]/80 leading-[1.7] mb-[18px]">
+                          {item.desc}
+                        </p>
+                        <div className="p-[14px] rounded-[3px] bg-[var(--charcoal)]/5 border-l-4 border-[var(--primary-green)] text-[14px] text-[var(--charcoal)] leading-relaxed">
+                          <strong className="font-semibold text-[var(--charcoal)]">Core Takeaway: </strong>
+                          {item.takeaway}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px]">
-              <div className="w-12 h-12 rounded-[3px] bg-[var(--primary-green)] text-[var(--charcoal)] flex items-center justify-center font-bold text-[20px] mb-[20px]">
-                02
+            {/* Right: Paired Image with Dynamic Context */}
+            <div className="lg:col-span-5 flex flex-col justify-between">
+              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[360px] lg:min-h-[460px] rounded-[3px] overflow-hidden border border-[var(--line)] shadow-xl bg-[var(--charcoal)] group">
+                <Image
+                  key={educationalOutcomes[activeOutcomeIndex].img}
+                  src={educationalOutcomes[activeOutcomeIndex].img}
+                  alt={educationalOutcomes[activeOutcomeIndex].imgAlt}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority
+                  unoptimized
+                />
+                
+                {/* Gradient Overlay for Legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent z-10" />
+
+                {/* Top Badge */}
+                <div className="absolute top-[20px] left-[20px] z-20">
+                  <span className="bg-[var(--charcoal)]/85 text-[var(--paper)] text-[12px] font-semibold uppercase tracking-wider px-[12px] py-[6px] rounded-[2px] backdrop-blur-sm border border-white/10 flex items-center gap-[6px]">
+                    <span className="w-2 h-2 rounded-full bg-[var(--primary-green)]" />
+                    <span>{educationalOutcomes[activeOutcomeIndex].badge}</span>
+                  </span>
+                </div>
+
+                {/* Bottom Caption & Selector Indicators */}
+                <div className="absolute bottom-[20px] left-[20px] right-[20px] z-20 text-white">
+                  <div className="text-[13px] font-medium text-[var(--primary-green)] uppercase tracking-wider mb-[4px]">
+                    {educationalOutcomes[activeOutcomeIndex].number} in Action
+                  </div>
+                  <h4 className="text-[20px] md:text-[22px] font-bold text-white leading-[1.25] mb-[6px]">
+                    {educationalOutcomes[activeOutcomeIndex].caption}
+                  </h4>
+                  <p className="text-[13px] text-white/80 line-clamp-2">
+                    {educationalOutcomes[activeOutcomeIndex].takeaway}
+                  </p>
+
+                  {/* Indicator Pills for Quick Toggle */}
+                  <div className="flex items-center gap-[8px] mt-[16px] pt-[12px] border-t border-white/20">
+                    {educationalOutcomes.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveOutcomeIndex(i);
+                        }}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          activeOutcomeIndex === i
+                            ? "w-8 bg-[var(--primary-green)]"
+                            : "w-2 bg-white/40 hover:bg-white/80"
+                        }`}
+                        aria-label={`Switch to Pillar ${i + 1}`}
+                      />
+                    ))}
+                    <span className="text-[11px] text-white/60 ml-auto font-medium">
+                      Pillar {activeOutcomeIndex + 1} of 3
+                    </span>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[10px] leading-[1.3]">
-                Agency Over Eco-Anxiety
-              </h3>
-              <p className="text-[15px] text-[var(--muted)] leading-[1.6]">
-                Instead of feeling overwhelmed by news of wildfires and melting glaciers, children discover that saving water or maintaining a compost bin gives them direct, positive control.
-              </p>
             </div>
 
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px]">
-              <div className="w-12 h-12 rounded-[3px] bg-[var(--primary-green)] text-[var(--charcoal)] flex items-center justify-center font-bold text-[20px] mb-[20px]">
-                03
-              </div>
-              <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[10px] leading-[1.3]">
-                Civic Dignity & Respect
-              </h3>
-              <p className="text-[15px] text-[var(--muted)] leading-[1.6]">
-                Teaches deep empathy and dignity of labor for municipal sanitation workers and ragpickers by showing how unsegregated garbage creates unsafe working conditions.
-              </p>
-            </div>
-
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px]">
-              <div className="w-12 h-12 rounded-[3px] bg-[var(--primary-green)] text-[var(--charcoal)] flex items-center justify-center font-bold text-[20px] mb-[20px]">
-                04
-              </div>
-              <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[10px] leading-[1.3]">
-                Collaborative Family Teamwork
-              </h3>
-              <p className="text-[15px] text-[var(--muted)] leading-[1.6]">
-                Each chapter acts as a shared family project. Children guide their parents and grandparents in setting up recycling corners and energy-saving evening routines.
-              </p>
-            </div>
           </div>
         </div>
       </section>
