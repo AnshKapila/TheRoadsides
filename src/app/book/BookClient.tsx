@@ -138,6 +138,45 @@ export default function BookClient() {
     }
   ];
 
+  const changemakerGroups = [
+    {
+      role: "Young Readers",
+      tag: "Ages 6 to 14 Years",
+      badge: "The Next Generation",
+      desc: "Story-led adventures and memorable everyday challenges that transform environmental stewardship from a classroom lecture into an exciting personal mission.",
+      action: "20 Hands-On Habits",
+      img: "/gallery/gallery_144.jpg",
+      icon: Users
+    },
+    {
+      role: "Parents & Families",
+      tag: "Mindful Households",
+      badge: "Home Living",
+      desc: "Wholesome, screen-free family rituals that turn kitchen waste segregation, water conservation, and balcony micro-gardening into shared daily practices.",
+      action: "Shared Family Routines",
+      img: "/gallery/sarhaul_4.jpg",
+      icon: Heart
+    },
+    {
+      role: "Schools & Educators",
+      tag: "EVS & Eco-Clubs",
+      badge: "Classroom Learning",
+      desc: "A ready handbook for CBSE, ICSE, and IB educators to drive environmental project weeks, student waste audits, and campus micro-plantation drives.",
+      action: "Curriculum Integration",
+      img: "/gallery/mount_carmel.png",
+      icon: GraduationCap
+    },
+    {
+      role: "CSR & Community Allies",
+      tag: "Institutional Scale",
+      badge: "Corporate & Civic",
+      desc: "A purpose-driven, tangible gift for corporate ESG programs, employee volunteer initiatives, and community library donations with real social impact.",
+      action: "Bulk Partnerships",
+      img: "/gallery/dav_institute_nss.jpg",
+      icon: Building2
+    }
+  ];
+
   const faqs = [
     {
       question: "What age group is 'Baby Steps to Green Revolution' best suited for?",
@@ -315,19 +354,102 @@ export default function BookClient() {
             Why Baby Steps? The Story Behind the Book
           </h2>
 
-          <div className="text-[17px] leading-[1.8] text-[var(--charcoal)] flex flex-col gap-[20px] font-normal">
+          <div className="text-[17px] leading-[1.8] text-[var(--charcoal)] flex flex-col gap-[16px] font-normal">
             <p>
-              For years, Seema Chowdhry Dhawan analyzed sustainability metrics in corporate boardrooms and ESG strategies. Yet, stepping out onto the streets of Faridabad, she noticed a troubling disconnect: while global conferences debated distant net-zero targets, the physical roadsides outside our homes were choked with plastic, stripped of native trees, and treated as convenient dumping grounds.
+              While global summits debate distant climate targets, everyday roadsides outside our homes remain choked with waste. Children are taught eco-guilt without actionable tools.
             </p>
-            <p>
-              When she began talking to schoolchildren and young parents, another reality became stark: children were being taught to feel guilty about climate change without being handed tangible, empowering tools to do anything about it.
-            </p>
-            <p className="font-medium text-[20px] text-[var(--primary-green)] italic border-l-4 border-[var(--primary-green)] pl-[20px] my-[12px]">
-              &quot;We don&apos;t ask children to overhaul the world. We ask for one small, correct habit, repeated daily, multiplied across enough households to change what our neighbourhoods look like.&quot;
+            <p className="font-medium text-[19px] md:text-[21px] text-[var(--primary-green)] italic border-l-4 border-[var(--primary-green)] pl-[18px] my-[6px]">
+              &quot;We don&apos;t ask children to overhaul the world: just one small, correct daily habit, repeated together.&quot;
             </p>
             <p>
-              <strong className="text-[var(--charcoal)] font-semibold">Baby Steps to Green Revolution</strong> was born out of this conviction. Across 20 bite-sized, illustrated chapters, the book translates complex environmental science into everyday family games, kitchen routines, and neighborhood observations. It proves that living sustainably is not a burden; it is an instinct that can be cultivated one leaf, one bucket, and one clean roadside at a time.
+              <strong className="text-[var(--charcoal)] font-semibold">Baby Steps to Green Revolution</strong> turns environmental science into 20 simple, daily routines for children, homes, and classrooms.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 WHO BENEFITS MOST FROM THIS BOOK (HUMAN SUPPORT STRUCTURE) */}
+      <section className="py-[72px] lg:py-[88px] px-[32px] bg-[var(--charcoal)]/5 border-b border-[var(--line)]">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-[48px] gap-[24px]">
+            <div className="max-w-2xl text-left">
+              <div className="flex items-center gap-[8px] mb-[12px]">
+                <span className="w-3 h-3 rounded-[3px] bg-[var(--brick)]" />
+                <span className="text-[var(--charcoal)] font-semibold text-[14px] uppercase tracking-wider">
+                  Everyday Changemakers
+                </span>
+              </div>
+              <h2 className="text-[34px] md:text-[46px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.15]">
+                Who Benefits Most from This Book
+              </h2>
+              <p className="text-[16px] md:text-[18px] text-[var(--muted)] leading-[1.65]">
+                Environmental transformation begins when every person in the community has a role to play. Here is how the book equips and empowers each group.
+              </p>
+            </div>
+            <div className="text-[13px] font-semibold text-[var(--charcoal)]/70 bg-white px-[16px] py-[8px] rounded-[3px] border border-[var(--line)] shadow-sm shrink-0">
+              4 Core Circles of Impact
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
+            {changemakerGroups.map((group, idx) => {
+              const IconComponent = group.icon;
+              return (
+                <div
+                  key={idx}
+                  className="group relative bg-[var(--paper)] rounded-[3px] overflow-hidden border border-[var(--line)] shadow-sm hover:border-[var(--primary-green)] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                >
+                  {/* Top Visual Container with Gradient & Badges */}
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-[var(--charcoal)]">
+                    <Image
+                      src={group.img}
+                      alt={group.role}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      unoptimized
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+                    
+                    {/* Floating Top Badge */}
+                    <div className="absolute top-[12px] left-[12px] z-20">
+                      <span className="bg-[var(--charcoal)]/85 text-[var(--paper)] text-[11px] font-semibold uppercase tracking-wider px-[10px] py-[4px] rounded-[2px] backdrop-blur-sm border border-white/10">
+                        {group.badge}
+                      </span>
+                    </div>
+
+                    {/* Bottom Title on Image */}
+                    <div className="absolute bottom-[14px] left-[14px] right-[14px] z-20 flex items-center gap-[10px] text-white">
+                      <div className="w-8 h-8 rounded-[3px] bg-[var(--primary-green)] text-[var(--charcoal)] flex items-center justify-center shrink-0 shadow-sm">
+                        <IconComponent size={16} strokeWidth={2.5} />
+                      </div>
+                      <h3 className="text-[19px] md:text-[20px] font-bold text-white leading-[1.2]">
+                        {group.role}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-[20px] md:p-[24px] flex flex-col flex-grow justify-between bg-white">
+                    <div>
+                      <span className="text-[12px] font-bold text-[var(--brick)] uppercase tracking-wider block mb-[8px]">
+                        {group.tag}
+                      </span>
+                      <p className="text-[14px] text-[var(--muted)] leading-[1.65] mb-[16px]">
+                        {group.desc}
+                      </p>
+                    </div>
+
+                    {/* Action Tagline Footer */}
+                    <div className="pt-[14px] border-t border-[var(--line)] flex items-center justify-between text-[12px] font-semibold text-[var(--charcoal)]">
+                      <span className="text-[var(--primary-green)]">{group.action}</span>
+                      <span className="text-[var(--charcoal)]/50 group-hover:text-[var(--charcoal)] group-hover:translate-x-1 transition-all">
+                        &rarr;
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -561,78 +683,7 @@ export default function BookClient() {
         </div>
       </section>
 
-      {/* 5. WHO IS IT FOR? */}
-      <section className="py-[72px] px-[32px] bg-[var(--charcoal)]/5 border-b border-[var(--line)]">
-        <div className="container mx-auto max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-[56px]">
-            <span className="text-[var(--brick)] font-bold text-[13px] uppercase tracking-wider block mb-[10px]">
-              Target Audience
-            </span>
-            <h2 className="text-[34px] md:text-[44px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.2]">
-              Who Benefits Most from This Book?
-            </h2>
-            <p className="text-[16px] text-[var(--muted)] leading-[1.65]">
-              Whether read at bedtime or integrated into a school environmental curriculum, the book provides value at every level.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px] flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-[3px] bg-[var(--primary-green)]/20 text-[var(--charcoal)] flex items-center justify-center mb-[16px]">
-                  <Users size={20} strokeWidth={2.5} />
-                </div>
-                <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[8px]">Young Readers</h3>
-                <span className="text-[12px] font-semibold text-[var(--brick)] block mb-[12px]">Ages 6 to 14 Years</span>
-                <p className="text-[14px] text-[var(--muted)] leading-[1.6]">
-                  Easy-to-digest chapters, memorable characters, and clear real-world examples that make environmental care feel like an everyday adventure.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px] flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-[3px] bg-[var(--primary-green)]/20 text-[var(--charcoal)] flex items-center justify-center mb-[16px]">
-                  <Heart size={20} strokeWidth={2.5} />
-                </div>
-                <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[8px]">Parents & Families</h3>
-                <span className="text-[12px] font-semibold text-[var(--brick)] block mb-[12px]">Home Sustainable Living</span>
-                <p className="text-[14px] text-[var(--muted)] leading-[1.6]">
-                  A constructive guide for parents seeking wholesome screen-free activities that nurture values of mindfulness, conservation, and civic responsibility.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px] flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-[3px] bg-[var(--primary-green)]/20 text-[var(--charcoal)] flex items-center justify-center mb-[16px]">
-                  <GraduationCap size={20} strokeWidth={2.5} />
-                </div>
-                <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[8px]">Schools & Teachers</h3>
-                <span className="text-[12px] font-semibold text-[var(--brick)] block mb-[12px]">EVS Curricula & Eco-Clubs</span>
-                <p className="text-[14px] text-[var(--muted)] leading-[1.6]">
-                  Ideal supplementary reading for CBSE, ICSE, and IB schools to run environmental project weeks, plantation drives, and student waste audits.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[28px] flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-[3px] bg-[var(--primary-green)]/20 text-[var(--charcoal)] flex items-center justify-center mb-[16px]">
-                  <Building2 size={20} strokeWidth={2.5} />
-                </div>
-                <h3 className="text-[20px] font-bold text-[var(--charcoal)] mb-[8px]">CSR & Organizations</h3>
-                <span className="text-[12px] font-semibold text-[var(--brick)] block mb-[12px]">Community Gifting</span>
-                <p className="text-[14px] text-[var(--muted)] leading-[1.6]">
-                  A purpose-driven gift for corporate sustainability drives, employee family engagement programs, and community library donations.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5.5 IN PRACTICE: CHILDREN & COMMUNITIES INTERACTING WITH THE BOOK */}
+      {/* 6. IN PRACTICE: CHILDREN & COMMUNITIES INTERACTING WITH THE BOOK */}
       <section className="py-[72px] px-[32px] bg-[var(--paper)] border-b border-[var(--line)]">
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-[48px] gap-[24px]">
