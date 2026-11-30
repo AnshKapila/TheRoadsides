@@ -37,13 +37,12 @@ export default function Header() {
         </Link>
         
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-8 items-center text-[16px] leading-[1.65] font-normal text-[var(--paper)]/90 tracking-wide">
+        <nav className="hidden md:flex gap-7 items-center text-[15px] lg:text-[16px] leading-[1.65] font-normal text-[var(--paper)]/90 tracking-wide">
           <Link href="/about" className="hover:text-[var(--primary-green)] transition-colors">About</Link>
           <Link href="/founder" className="hover:text-[var(--primary-green)] transition-colors">Founder</Link>
           <Link href="/book" className="hover:text-[var(--primary-green)] transition-colors">The Book</Link>
-          <Link href="/work" className="hover:text-[var(--primary-green)] transition-colors">The Journey</Link>
+          <Link href="/insights" className="hover:text-[var(--primary-green)] transition-colors">Insights & Journey</Link>
           <Link href="/gallery" className="hover:text-[var(--primary-green)] transition-colors">Gallery</Link>
-          <Link href="/insights" className="hover:text-[var(--primary-green)] transition-colors">Insights</Link>
           <Link href="/contact" className="hover:text-[var(--primary-green)] transition-colors">Contact</Link>
         </nav>
 
@@ -72,9 +71,8 @@ export default function Header() {
           <Link href="/about" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">About</Link>
           <Link href="/founder" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Founder</Link>
           <Link href="/book" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">The Book</Link>
-          <Link href="/work" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">The Journey</Link>
+          <Link href="/insights" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Insights & Journey</Link>
           <Link href="/gallery" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Gallery</Link>
-          <Link href="/insights" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Insights</Link>
           <Link href="/contact" className="text-[18px] text-[var(--paper)] font-medium hover:text-[var(--primary-green)]">Contact</Link>
           <div className="pt-4 border-t border-[var(--paper)]/10">
             <Link href="/get-involved" className="w-full group inline-flex items-center gap-[8px] justify-center bg-[var(--primary-green)] text-[var(--charcoal)] font-semibold px-[32px] py-[13px] rounded-[3px] hover:bg-[var(--charcoal)] hover:text-[var(--primary-green)] transition-all duration-300 text-[16px] min-h-[44px]">Join Us<span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center shrink-0">

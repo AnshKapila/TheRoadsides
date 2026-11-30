@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Play, BookOpen, Newspaper, ImageIcon } from "lucide-react";
+import { ArrowRight, Play, BookOpen, Newspaper, ImageIcon, ExternalLink } from "lucide-react";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import MotionBlurReveal from "@/components/MotionBlurReveal";
 import HomeContactForm from "@/components/HomeContactForm";
+import EmailCopyRow from "@/components/EmailCopyRow";
 
 export const metadata = {
   title: "Urban Environmental Restoration | The Roadsides",
@@ -156,6 +157,93 @@ export default function Home() {
             <div className="relative h-[96px] w-[240px]">
               <Image src="/advaita.png" alt="Advaita Awards" fill className="object-contain mix-blend-multiply" unoptimized />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6.5 The Founder's Book */}
+      <section className="py-[64px] px-[32px] bg-[var(--paper)] mx-[16px] my-[32px] rounded-[3px] border border-[var(--line)]">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[48px] items-center">
+            
+            {/* Book Cover Visual with Badges */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative group max-w-[340px] w-full">
+                <div className="relative aspect-[3/4] w-full rounded-[3px] overflow-hidden shadow-2xl border border-[var(--line)] bg-white">
+                  <Image
+                    src="/book-cover.jpg"
+                    alt="Baby Steps to Green Revolution Book Cover"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    unoptimized
+                  />
+                </div>
+                {/* Floating World Record Badge */}
+                <div className="absolute -bottom-4 -right-4 bg-[var(--charcoal)] text-white text-[12px] font-semibold px-[16px] py-[8px] rounded-[3px] shadow-lg border border-[var(--line)]/30 flex items-center gap-[6px]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--primary-green)]" />
+                  <span>Asia & World Records Honor</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Book Copy & Actions */}
+            <div className="lg:col-span-7 flex flex-col items-start">
+              <div className="flex items-center gap-[8px] mb-[12px]">
+                <span className="w-3 h-3 rounded-[3px] bg-[var(--primary-green)]" />
+                <span className="text-[var(--charcoal)] font-semibold text-[14px]">The Founder&apos;s Book</span>
+              </div>
+
+              <h2 className="text-[36px] md:text-[44px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.15]">
+                Baby Steps to Green Revolution
+              </h2>
+
+              <p className="text-[18px] md:text-[20px] font-medium text-[var(--primary-green)] italic mb-[20px] leading-[1.4]">
+                By Seema Chowdhry Dhawan, Founder of The Roadsides
+              </p>
+
+              <p className="text-[16px] text-[var(--muted)] leading-[1.7] mb-[20px] max-w-2xl font-normal">
+                Big environmental changes do not start in international summits; they start in our kitchens, balconies, and neighborhood pavements. This illustrated guide outlines 20 simple, practical habits that children, families, and classrooms can adopt today to cut waste and restore balance to our urban habitats.
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-[16px] w-full max-w-2xl mb-[32px] py-[16px] border-y border-[var(--line)]">
+                <div>
+                  <div className="text-[20px] font-bold text-[var(--charcoal)]">20</div>
+                  <div className="text-[13px] text-[var(--muted)] font-medium">Daily Habits</div>
+                </div>
+                <div>
+                  <div className="text-[20px] font-bold text-[var(--charcoal)]">All Ages</div>
+                  <div className="text-[13px] text-[var(--muted)] font-medium">Kids & Families</div>
+                </div>
+                <div>
+                  <div className="text-[20px] font-bold text-[var(--charcoal)]">Practical</div>
+                  <div className="text-[13px] text-[var(--muted)] font-medium">Action Oriented</div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-[16px] w-full sm:w-auto">
+                <Link
+                  href="/book"
+                  className="group inline-flex items-center gap-[8px] justify-center bg-[var(--primary-green)] text-[var(--charcoal)] font-semibold px-[32px] py-[13px] rounded-[3px] hover:bg-[var(--charcoal)] hover:text-[var(--primary-green)] transition-all duration-300 text-[16px] min-h-[44px]"
+                >
+                  <span>Explore the Book</span>
+                  <span className="relative w-[18px] h-[18px] overflow-hidden flex items-center justify-center shrink-0">
+                    <BookOpen className="absolute w-[18px] h-[18px] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-[150%]" strokeWidth={2.5} />
+                    <BookOpen className="absolute w-[18px] h-[18px] -translate-x-[150%] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-0" strokeWidth={2.5} />
+                  </span>
+                </Link>
+
+                <a
+                  href="https://www.amazon.in/Steps-Green-Revolution-Chowdhry-Dhawan/dp/8169906954"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-[8px] justify-center bg-transparent border border-[var(--charcoal)] text-[var(--charcoal)] font-semibold px-[28px] py-[13px] rounded-[3px] hover:bg-[var(--charcoal)] hover:text-white transition-all duration-300 text-[16px] min-h-[44px]"
+                >
+                  <span>Buy on Amazon</span>
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -336,9 +424,13 @@ export default function Home() {
                 <h2 className="text-[48px] font-bold text-[var(--paper)] tracking-[-0.01em] leading-[1.15] mb-[16px]">
                   Get in Touch
                 </h2>
-                <p className="text-[16px] text-[var(--line)] leading-[1.65] mb-[32px]">
-                  Have a question or want to partner with us? Send us a message and our team will get back to you shortly.
+                <p className="text-[16px] text-[var(--line)] leading-[1.65] mb-[24px]">
+                  Have a question or want to partner with us? Send us a message or reach us directly:
                 </p>
+                <div className="mb-[32px] p-[20px] rounded-[3px] bg-black/25 border border-white/10">
+                  <div className="text-[12px] font-semibold text-[var(--paper)]/70 uppercase tracking-wider mb-[8px]">Direct Contact</div>
+                  <EmailCopyRow email="team@theroadsides.co.in" showEmailUsButton={true} theme="dark" />
+                </div>
                 <HomeContactForm />
               </div>
             </MotionBlurReveal>

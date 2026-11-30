@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import Image from "next/image";
+import { Send, CheckCircle2, AlertCircle, Copy, Check, Mail } from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,15 @@ export default function ContactPage() {
   
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText("team@theroadsides.co.in");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
 
   const handleChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -52,7 +62,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="flex flex-col pt-24 min-h-screen">
+    <div className="flex flex-col pt-24 min-h-screen bg-[var(--paper)]">
       {/* Page Header */}
       <section className="bg-[var(--paper)] border-b border-[var(--line)] py-[64px] px-[32px]">
         <div className="container mx-auto max-w-7xl">
@@ -72,28 +82,93 @@ export default function ContactPage() {
       {/* Main Content */}
       <section className="py-[64px] px-[32px]">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[64px]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] lg:gap-[64px] items-stretch">
             
-            {/* Contact Info */}
-            <div className="flex flex-col gap-[48px] text-[16px] leading-[1.65] text-[var(--charcoal)]">
-              <div>
-                <h2 className="text-[32px] font-bold text-[var(--charcoal)] leading-[1.2] mb-[24px]">Headquarters</h2>
-                <p className="mb-[8px] font-semibold">The Roadsides Foundation</p>
-                <p className="mb-[8px]">Faridabad, Haryana</p>
-                <p>India</p>
-              </div>
+            {/* Contact Info Card with Background Image & Overlay */}
+            <div className="relative rounded-[3px] overflow-hidden border border-[var(--line)] p-[36px] lg:p-[48px] flex flex-col justify-between text-white shadow-sm min-h-[460px]">
+              {/* Background Image */}
+              <Image
+                src="/gallery/gallery_126.jpg"
+                alt="The Roadsides Team in action"
+                fill
+                className="object-cover"
+                priority
+              />
+              {/* Dark Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/85 to-black/90 z-0" />
 
-              <div>
-                <h2 className="text-[32px] font-bold text-[var(--charcoal)] leading-[1.2] mb-[24px]">Direct Contact</h2>
-                <p className="mb-[16px]">
-                  <span className="font-semibold block mb-[4px]">Email:</span>
-                  <a href="mailto:team@theroadsides.co.in" className="text-[var(--brick)] hover:text-[var(--primary-green)] transition-colors">team@theroadsides.co.in</a>
-                </p>
+              <div className="relative z-10 flex flex-col gap-[36px]">
+                {/* Headquarters Block */}
+                <div>
+                  <div className="flex items-center gap-[8px] mb-[12px]">
+                    <span className="w-2.5 h-2.5 rounded-[2px] bg-[var(--primary-green)]" />
+                    <span className="text-[var(--paper)]/80 font-semibold text-[13px] uppercase tracking-wider">Base Location</span>
+                  </div>
+                  <h2 className="text-[28px] lg:text-[32px] font-bold text-white leading-[1.2] mb-[16px]">Headquarters</h2>
+                  <p className="mb-[6px] font-semibold text-white/95 text-[17px]">The Roadsides Foundation</p>
+                  <p className="mb-[4px] text-white/80 text-[15px]">Faridabad, Haryana</p>
+                  <p className="text-white/80 text-[15px]">India</p>
+                </div>
+
+                {/* Direct Contact Block */}
+                <div className="pt-[28px] border-t border-white/20">
+                  <div className="flex items-center gap-[8px] mb-[12px]">
+                    <span className="w-2.5 h-2.5 rounded-[2px] bg-[var(--brick)]" />
+                    <span className="text-[var(--paper)]/80 font-semibold text-[13px] uppercase tracking-wider">Reach Out</span>
+                  </div>
+                  <h2 className="text-[28px] lg:text-[32px] font-bold text-white leading-[1.2] mb-[16px]">Direct Contact</h2>
+                  
+                  <div className="mb-[20px]">
+                    <span className="font-semibold block mb-[8px] text-white/90 text-[14px]">Official Email:</span>
+                    <div className="flex flex-wrap items-center gap-[10px]">
+                      <a
+                        href="mailto:team@theroadsides.co.in"
+                        className="text-[var(--primary-green)] hover:text-white font-medium text-[16px] underline underline-offset-4 transition-colors"
+                      >
+                        team@theroadsides.co.in
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopy}
+                        className="inline-flex items-center gap-[6px] px-[10px] py-[4px] rounded-[3px] bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[12px] font-medium transition-all active:scale-95"
+                        title="Copy email address"
+                        aria-label="Copy email address to clipboard"
+                      >
+                        {copied ? (
+                          <>
+                            <Check size={13} className="text-[#81c784]" />
+                            <span className="text-[#81c784]">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Secondary Style Button */}
+                    <div className="mt-[18px]">
+                      <a
+                        href="mailto:team@theroadsides.co.in"
+                        className="group inline-flex items-center gap-[8px] justify-center border border-white/35 bg-white/10 hover:bg-white hover:text-[var(--charcoal)] text-white font-semibold px-[20px] py-[10px] rounded-[3px] transition-all duration-300 text-[14px]"
+                      >
+                        <Mail size={16} />
+                        <span>Email Us</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <p className="text-[13px] text-white/65 mt-[16px] leading-relaxed">
+                    We welcome collaboration proposals, school partnership requests, volunteer queries, and media inquiries.
+                  </p>
+                </div>
               </div>
             </div>
 
             {/* Contact Form */}
-            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[32px] lg:p-[48px]">
+            <div className="bg-[var(--paper)] border border-[var(--line)] rounded-[3px] p-[32px] lg:p-[48px] flex flex-col justify-center">
               <h2 className="text-[24px] font-bold text-[var(--charcoal)] leading-[1.2] mb-[32px]">Send us a message</h2>
               
               <form onSubmit={handleSubmit} className="flex flex-col gap-[24px]">
@@ -143,6 +218,7 @@ export default function ContactPage() {
                     <option>Volunteering</option>
                     <option>Corporate Partnership</option>
                     <option>Donation</option>
+                    <option>School & Bulk Book Orders</option>
                   </select>
                 </div>
                 <div>

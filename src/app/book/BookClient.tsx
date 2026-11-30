@@ -496,6 +496,103 @@ export default function BookClient() {
         </div>
       </section>
 
+      {/* 5.5 IN PRACTICE: CHILDREN & COMMUNITIES INTERACTING WITH THE BOOK */}
+      <section className="py-[72px] px-[32px] bg-[var(--paper)] border-b border-[var(--line)]">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-[48px] gap-[24px]">
+            <div className="max-w-2xl text-left">
+              <div className="flex items-center gap-[8px] mb-[12px]">
+                <span className="w-3 h-3 rounded-[3px] bg-[var(--primary-green)]" />
+                <span className="text-[var(--charcoal)] font-semibold text-[14px]">In Practice</span>
+              </div>
+              <h2 className="text-[34px] md:text-[44px] font-bold tracking-tight text-[var(--charcoal)] mb-[16px] leading-[1.2]">
+                How Children and Young Readers Connect with the Book
+              </h2>
+              <p className="text-[16px] text-[var(--muted)] leading-[1.65]">
+                From classroom workshops to on-ground roadside drives: seeing the 20 habits come alive through youth action, school presentations, and neighborhood environmental care.
+              </p>
+            </div>
+            <div className="text-[13px] font-semibold text-[var(--brick)] bg-[var(--brick)]/10 px-[16px] py-[8px] rounded-[3px] border border-[var(--brick)]/20 shrink-0">
+              Interactive Community Showcase
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[28px]">
+            {[
+              {
+                title: "Mount Carmel 'Sociopreneur' Jury",
+                tag: "School Innovation",
+                desc: "Class 7 & 8 students presenting practical ideas for urban sustainability and waste minimization inspired by the book's grassroots principles.",
+                img: "mount_carmel.png",
+                span: "lg:col-span-2"
+              },
+              {
+                title: "DAV Institute NSS Awareness",
+                tag: "Youth Leadership",
+                desc: "Engaging university students and young volunteers on source segregation and the '3 Dustbins' protocol.",
+                img: "dav_institute_nss.jpg",
+                span: "lg:col-span-1"
+              },
+              {
+                title: "Living the 20 Habits",
+                tag: "Hands-on Habit",
+                desc: "Children getting their hands dirty with organic soil, sapling basins, and micro-gardening at home and school.",
+                img: "gallery_144.jpg",
+                span: "lg:col-span-1"
+              },
+              {
+                title: "Sarhaul Civic & Waste Drives",
+                tag: "Neighborhood Action",
+                desc: "Community youth and residents actively reporting civic issues and taking charge of local waste bins.",
+                img: "sarhaul_4.jpg",
+                span: "lg:col-span-1"
+              },
+              {
+                title: "Nurturing Beyond Planting",
+                tag: "Continued Care",
+                desc: "Instilling the long-term responsibility of regular watering and roadside care among young environmental stewards.",
+                img: "gallery_126.jpg",
+                span: "lg:col-span-1"
+              }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className={`${item.span} group relative bg-[var(--paper)] rounded-[3px] overflow-hidden border border-[var(--line)] shadow-sm hover:border-[var(--primary-green)] transition-all duration-300 flex flex-col`}
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/5">
+                  <Image
+                    src={`/gallery/${item.img}`}
+                    alt={item.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    unoptimized
+                  />
+                  <div className="absolute top-[12px] left-[12px] z-10">
+                    <span className="bg-[var(--charcoal)]/85 text-[var(--paper)] text-[11px] font-semibold uppercase tracking-wider px-[10px] py-[4px] rounded-[2px] backdrop-blur-sm border border-white/10">
+                      {item.tag}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-[20px] flex flex-col flex-grow justify-between">
+                  <div>
+                    <h3 className="text-[19px] font-bold text-[var(--charcoal)] mb-[6px] group-hover:text-[var(--brick)] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-[14px] text-[var(--muted)] leading-[1.6]">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <div className="mt-[14px] pt-[12px] border-t border-[var(--line)] flex items-center justify-between text-[12px] text-[var(--charcoal)]/60 font-medium">
+                    <span>Photo {idx + 1} of 5</span>
+                    <span className="text-[var(--primary-green)] font-semibold">Active Practice</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 6. ABOUT THE AUTHOR */}
       <section className="py-[72px] px-[32px] border-b border-[var(--line)]">
         <div className="container mx-auto max-w-7xl">
