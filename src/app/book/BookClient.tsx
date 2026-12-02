@@ -31,7 +31,8 @@ export default function BookClient() {
     organization: "",
     orderType: "School / Educational Institution",
     quantity: "50 - 100 copies",
-    message: ""
+    message: "",
+    website: ""
   });
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [formError, setFormError] = useState("");
@@ -212,6 +213,9 @@ export default function BookClient() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          formType: "Institutional Book Order Enquiry",
+          page: "/book",
+          website: formData.website,
           subject: `Institutional Book Order Enquiry: ${formData.organization} (${formData.quantity})`,
           message: `Institution / School: ${formData.organization}\nOrder Type: ${formData.orderType}\nEstimated Quantity: ${formData.quantity}\nContact Person: ${formData.name}\nEmail: ${formData.email}\n\nAdditional Details:\n${formData.message}`
         })
@@ -227,7 +231,8 @@ export default function BookClient() {
           organization: "",
           orderType: "School / Educational Institution",
           quantity: "50 - 100 copies",
-          message: ""
+          message: "",
+          website: ""
         });
       } else {
         setFormStatus("error");
@@ -931,6 +936,16 @@ export default function BookClient() {
               </div>
             ) : (
               <form onSubmit={handleBulkSubmit} className="flex flex-col gap-[20px]">
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 {formStatus === "error" && (
                   <div className="bg-[#ffebee] border border-[#ef9a9a] text-[#c62828] p-[16px] rounded-[3px] flex items-center gap-[12px]">
                     <AlertCircle size={20} className="shrink-0" />

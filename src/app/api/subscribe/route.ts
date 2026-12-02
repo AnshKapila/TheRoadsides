@@ -1,93 +1,79 @@
 import { NextResponse } from 'next/server';
+import {
+  isHoneypotTriggered,
+  isValidEmail,
+  MAX_EMAIL_LENGTH,
+  MAX_NAME_LENGTH,
+  notifySubmission,
+} from '@/lib/notify';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => null);
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return NextResponse.json(
         { error: 'Invalid request body.' },
         { status: 400 }
       );
     }
 
-    const { email, firstName } = body;
+    const record = body as Record<string, unknown>;
 
-    // Server-side validation
-    if (!email || typeof email !== 'string') {
+    // Silent honeypot protection against bots
+    if (isHoneypotTriggered(record)) {
+      return NextResponse.json({ success: true }, { status: 200 });
+    }
+
+    const rawEmail = typeof record.email === 'string' ? record.email.trim().toLowerCase() : '';
+    const rawFirstName =
+      typeof record.firstName === 'string'
+        ? record.firstName.trim()
+        : typeof record.name === 'string'
+          ? record.name.trim()
+          : '';
+    const rawFormType = typeof record.formType === 'string' ? record.formType.trim() : '';
+    const rawPage = typeof record.page === 'string' ? record.page.trim() : '';
+
+    if (!rawEmail) {
       return NextResponse.json(
         { error: 'Email address is required.' },
         { status: 400 }
       );
     }
 
-    const trimmedEmail = email.trim().toLowerCase();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedEmail)) {
+    if (rawEmail.length > MAX_EMAIL_LENGTH || !isValidEmail(rawEmail)) {
       return NextResponse.json(
         { error: 'Please provide a valid email address.' },
         { status: 400 }
       );
     }
 
-    const apiKey = process.env.BREVO_API_KEY;
-    if (!apiKey) {
-      console.error('BREVO_API_KEY environment variable is missing.');
+    if (rawFirstName.length > MAX_NAME_LENGTH) {
       return NextResponse.json(
-        { error: 'Service configuration error. Please try again later.' },
-        { status: 500 }
+        { error: `Name must be ${MAX_NAME_LENGTH} characters or fewer.` },
+        { status: 400 }
       );
     }
 
-    const payload: {
-      email: string;
-      listIds: number[];
-      updateEnabled: boolean;
-      attributes?: Record<string, string>;
-    } = {
-      email: trimmedEmail,
-      listIds: [2],
-      updateEnabled: true,
-    };
-
-    if (firstName && typeof firstName === 'string' && firstName.trim().length > 0) {
-      payload.attributes = {
-        FIRSTNAME: firstName.trim(),
-      };
-    }
-
-    const brevoResponse = await fetch('https://api.brevo.com/v3/contacts', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        'api-key': apiKey,
-      },
-      body: JSON.stringify(payload),
+    const result = await notifySubmission({
+      formType: rawFormType || 'Newsletter / Volunteer Signup',
+      name: rawFirstName,
+      email: rawEmail,
+      page: rawPage || '/get-involved',
+      submittedAt: new Date(),
     });
 
-    if (brevoResponse.ok || brevoResponse.status === 204) {
-      return NextResponse.json({ success: true }, { status: 200 });
+    if (!result.ok) {
+      return NextResponse.json(
+        { error: result.error || 'Unable to complete signup right now. Please try again shortly.' },
+        { status: result.status }
+      );
     }
 
-    const errorData = await brevoResponse.json().catch(() => ({}));
-    console.error('Brevo Subscribe API Error:', {
-      status: brevoResponse.status,
-      code: errorData?.code,
-    });
-
-    // If duplicate contact already exists, updateEnabled: true usually handles it,
-    // but treat duplicate_parameter as success or graceful confirmation
-    if (errorData?.code === 'duplicate_parameter') {
-      return NextResponse.json({ success: true }, { status: 200 });
-    }
-
-    return NextResponse.json(
-      { error: 'Unable to complete signup right now. Please try again shortly.' },
-      { status: brevoResponse.status >= 400 && brevoResponse.status < 500 ? 400 : 500 }
-    );
+    return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
-    console.error('Subscribe Server Error:', error);
+    console.error('Subscribe Server Error:', error instanceof Error ? error.message : 'Unknown error');
     return NextResponse.json(
       { error: 'Something went wrong. Please try again.' },
       { status: 500 }

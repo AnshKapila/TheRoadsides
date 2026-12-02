@@ -8,7 +8,8 @@ export default function ContactPage() {
     name: "",
     email: "",
     subject: "General Inquiry",
-    message: ""
+    message: "",
+    website: ""
   });
   
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -40,14 +41,18 @@ export default function ContactPage() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          formType: formData.subject,
+          page: "/contact"
+        })
       });
 
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "General Inquiry", message: "" });
+        setFormData({ name: "", email: "", subject: "General Inquiry", message: "", website: "" });
         setTimeout(() => {
           setStatus("idle");
         }, 6000);
@@ -172,6 +177,16 @@ export default function ContactPage() {
               <h2 className="text-[24px] font-bold text-[var(--charcoal)] leading-[1.2] mb-[32px]">Send us a message</h2>
               
               <form onSubmit={handleSubmit} className="flex flex-col gap-[24px]">
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={(e) => handleChange("website", e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 {status === "error" && (
                   <div className="bg-[#ffebee] border border-[#ef9a9a] text-[#c62828] p-[16px] rounded-[3px] flex items-center gap-[12px]">
                     <AlertCircle size={20} className="shrink-0" />

@@ -1,104 +1,88 @@
 import { NextResponse } from 'next/server';
+import {
+  isHoneypotTriggered,
+  isValidEmail,
+  MAX_EMAIL_LENGTH,
+  MAX_MESSAGE_LENGTH,
+  MAX_NAME_LENGTH,
+  notifySubmission,
+} from '@/lib/notify';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => null);
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return NextResponse.json(
         { error: 'Invalid request body.' },
         { status: 400 }
       );
     }
 
-    const { name, email, subject, message } = body;
+    const record = body as Record<string, unknown>;
 
-    if (!name || !email || !message) {
+    // Silent honeypot protection against bots
+    if (isHoneypotTriggered(record)) {
+      return NextResponse.json({ success: true }, { status: 200 });
+    }
+
+    const rawName = typeof record.name === 'string' ? record.name.trim() : '';
+    const rawEmail = typeof record.email === 'string' ? record.email.trim().toLowerCase() : '';
+    const rawMessage = typeof record.message === 'string' ? record.message.trim() : '';
+    const rawSubject = typeof record.subject === 'string' ? record.subject.trim() : '';
+    const rawFormType = typeof record.formType === 'string' ? record.formType.trim() : '';
+    const rawPage = typeof record.page === 'string' ? record.page.trim() : '';
+
+    if (!rawName || !rawEmail || !rawMessage) {
       return NextResponse.json(
         { error: 'Name, email, and message are required.' },
         { status: 400 }
       );
     }
 
-    const trimmedEmail = email.trim().toLowerCase();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedEmail)) {
+    if (rawName.length > MAX_NAME_LENGTH) {
+      return NextResponse.json(
+        { error: `Name must be ${MAX_NAME_LENGTH} characters or fewer.` },
+        { status: 400 }
+      );
+    }
+
+    if (rawEmail.length > MAX_EMAIL_LENGTH || !isValidEmail(rawEmail)) {
       return NextResponse.json(
         { error: 'Please provide a valid email address.' },
         { status: 400 }
       );
     }
 
-    const apiKey = process.env.BREVO_API_KEY;
-    if (!apiKey) {
-      console.error("BREVO_API_KEY is undefined at runtime");
+    if (rawMessage.length > MAX_MESSAGE_LENGTH) {
       return NextResponse.json(
-        { error: 'Server configuration error.' },
-        { status: 500 }
+        { error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` },
+        { status: 400 }
       );
     }
 
-    // 1. Add/Update Contact in Brevo List #2
-    try {
-      await fetch('https://api.brevo.com/v3/contacts', {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-          'api-key': apiKey,
-        },
-        body: JSON.stringify({
-          email: trimmedEmail,
-          listIds: [2],
-          updateEnabled: true,
-          attributes: {
-            FIRSTNAME: name.trim(),
-          },
-        }),
-      });
-    } catch (contactErr) {
-      console.error('Failed to sync contact with list:', contactErr);
-      // Non-blocking: continue sending email
-    }
+    const formType = rawFormType || rawSubject || 'Contact Inquiry';
+    const page = rawPage || '/contact';
 
-    // 2. Send Transactional Email to team@theroadsides.co.in
-    // Sender must be the Brevo-verified sender address: team@theroadsides.co.in
-    const emailPayload = {
-      sender: { name: 'The Roadsides Website', email: 'team@theroadsides.co.in' },
-      to: [{ email: 'team@theroadsides.co.in', name: 'The Roadsides Team' }],
-      replyTo: { email: trimmedEmail, name: name.trim() },
-      subject: `Website Inquiry: ${subject || 'General Inquiry'}`,
-      htmlContent: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name.trim()}</p>
-        <p><strong>Email:</strong> ${trimmedEmail}</p>
-        <p><strong>Subject:</strong> ${subject || 'General Inquiry'}</p>
-        <p><strong>Message:</strong><br/>${String(message).replace(/\n/g, '<br/>')}</p>
-      `,
-    };
-
-    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        'api-key': apiKey,
-      },
-      body: JSON.stringify(emailPayload),
+    const result = await notifySubmission({
+      formType,
+      name: rawName,
+      email: rawEmail,
+      message: rawMessage,
+      page,
+      submittedAt: new Date(),
     });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      console.error('Brevo API Failed. Response Status:', response.status, 'Response Body:', errorData);
+    if (!result.ok) {
       return NextResponse.json(
-        { error: 'Failed to send message.' },
-        { status: response.status }
+        { error: result.error || 'Failed to send message.' },
+        { status: result.status }
       );
     }
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
-    console.error('Contact API Error:', error);
+    console.error('Contact API Error:', error instanceof Error ? error.message : 'Unknown error');
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

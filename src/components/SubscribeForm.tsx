@@ -14,9 +14,11 @@ export default function SubscribeForm({
   title = "Stay Connected & Volunteer",
   subtitle = "Subscribe for updates on upcoming plantation drives, civic workshops, and volunteer initiatives across Delhi NCR.",
   buttonLabel = "Join Our List",
+  sourceContext = "Newsletter / Volunteer Signup",
 }: SubscribeFormProps) {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -34,6 +36,9 @@ export default function SubscribeForm({
         body: JSON.stringify({
           email: email.trim(),
           firstName: firstName.trim(),
+          formType: sourceContext,
+          page: typeof window !== "undefined" ? window.location.pathname : "/get-involved",
+          website,
         }),
       });
 
@@ -86,6 +91,16 @@ export default function SubscribeForm({
       )}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-[20px]">
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div>
           <label htmlFor="subscribe-name" className="block text-[13px] font-semibold text-[var(--charcoal)] mb-[6px]">
             First Name (Optional)

@@ -8,6 +8,7 @@ export default function HomeContactForm() {
     name: "",
     email: "",
     message: "",
+    website: "",
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -36,7 +37,10 @@ export default function HomeContactForm() {
           name: formData.name,
           email: formData.email,
           subject: "Homepage Inquiry",
+          formType: "Homepage Inquiry",
+          page: "/",
           message: formData.message,
+          website: formData.website,
         }),
       });
 
@@ -44,7 +48,7 @@ export default function HomeContactForm() {
 
       if (res.ok && data.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", message: "", website: "" });
         setTimeout(() => {
           setStatus("idle");
         }, 6000);
@@ -60,6 +64,16 @@ export default function HomeContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-[20px]">
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={(e) => handleChange("website", e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       {status === "error" && (
         <div className="bg-[#ffebee]/20 border border-[#ef9a9a]/40 text-[#ffcdd2] p-[12px] rounded-[3px] flex items-center gap-[10px]">
           <AlertCircle size={18} className="shrink-0 text-[#ff8a80]" />
